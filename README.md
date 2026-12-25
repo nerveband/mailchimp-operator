@@ -40,7 +40,8 @@ node bin/mailchimp-op.js check plan.json --design design.json   # offline
 node bin/mailchimp-op.js run plan.json --shot result.jpg
 ```
 
-See [examples/](examples) for plans.
+See [examples/](examples) for plans and [docs/plan.md](docs/plan.md) for every command, op and field.
+Agents should start with [skill/mailchimp-operator/SKILL.md](skill/mailchimp-operator/SKILL.md).
 
 | Op | Does |
 | --- | --- |
@@ -60,7 +61,7 @@ Blocks are selected by `{"type","text","nth","id","uniqueId"}` and must match ex
 | Verdict | Exit | Meaning |
 | --- | --- | --- |
 | `accepted` | 0 | saved, and still right after reopening |
-| `rejected` | 1 | the result does not match the plan |
+| `rejected` | 1 | an op or a check failed; **earlier ops may already be saved**, so read the draft first |
 | `blocked` | 4 | refused before any change from the plan |
 | `outcome-unknown` | 5 | something was written but not confirmed: **do not rerun**, read the draft |
 
@@ -76,7 +77,7 @@ Each run keeps a journal and the design as it was before, in `runs/` (not commit
 
 ## Docs
 
-[endpoints](docs/endpoints.md) · [blocks](docs/blocks.md) · [quirks](docs/quirks.md) ·
+[commands and plans](docs/plan.md) · [endpoints](docs/endpoints.md) · [blocks](docs/blocks.md) · [quirks](docs/quirks.md) ·
 [transports](docs/transports.md) · [official API and MCP](docs/official-api.md) · [terms](docs/terms.md)
 
 MIT license.
