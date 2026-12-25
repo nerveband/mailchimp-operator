@@ -1,0 +1,10 @@
+{
+  "name": "mailchimp-operator",
+  "version": "0.1.0",
+  "description": "Edit Mailchimp new-builder emails from a plan, keeping every block drag-and-drop editable",
+  "type": "module",
+  "bin": { "mailchimp-op": "bin/mailchimp-op.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

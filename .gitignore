@@ -1,0 +1,9 @@
+config/local.json
+runs/
+captures/
+*.before.json
+*.jsonl
+*.har
+*.jpg
+*.png
+node_modules/

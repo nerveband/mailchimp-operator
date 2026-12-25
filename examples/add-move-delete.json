@@ -1,0 +1,14 @@
+{
+  "schema": "mailchimp-op/plan/v1",
+  "campaign": "1000001",
+  "ops": [
+    { "op": "addBlock", "type": "DIVIDER", "after": { "type": "BUTTON", "nth": 0 }, "name": "rule" },
+    { "op": "addBlock", "type": "TEXT", "after": "$rule", "name": "note", "paragraphs": ["Questions? [Write to us](mailto:hello@example.com)."] },
+    { "op": "addBlock", "type": "BUTTON", "after": "$note", "name": "second", "text": "Get directions", "href": "https://example.com/map", "like": { "type": "BUTTON", "nth": 0 } },
+    { "op": "addBlock", "type": "IMAGE", "after": "$second", "name": "photo", "src": "https://placehold.co/600x200/png", "alt": "Campus photo", "width": 600, "height": 200, "displayWidth": 564 },
+    { "op": "addBlock", "type": "SPACER", "before": "$photo", "height": 40 },
+    { "op": "addBlock", "type": "CODE", "after": "$photo", "html": "<p style=\"text-align:center\">Small print from a code block</p>" },
+    { "op": "moveBlock", "block": "$rule", "after": "$note" },
+    { "op": "deleteBlock", "block": { "type": "SPACER", "nth": 0 } }
+  ]
+}

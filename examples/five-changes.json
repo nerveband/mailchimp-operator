@@ -1,0 +1,11 @@
+{
+  "schema": "mailchimp-op/plan/v1",
+  "campaign": "1000001",
+  "ops": [
+    { "op": "setText", "block": { "type": "TEXT", "text": "It's time to design your email" }, "paragraphs": ["**Spring open house**", "Join us on Saturday. [See the schedule](https://example.com/schedule)."] },
+    { "op": "setButton", "block": { "type": "BUTTON", "nth": 0 }, "text": "Reserve a seat", "href": "https://example.com/rsvp", "style": { "backgroundColor": "#2b6777", "color": "#ffffff" } },
+    { "op": "replaceText", "block": { "type": "TEXT", "text": "All rights reserved" }, "find": "All rights reserved", "replace": "Some rights reserved" },
+    { "op": "setSpacing", "block": { "type": "BUTTON", "nth": 0 }, "padding": { "top": 32, "bottom": 32 } },
+    { "op": "setImage", "block": { "type": "IMAGE", "nth": 0 }, "src": "https://placehold.co/600x200/png", "alt": "Open house banner", "width": 600, "height": 200 }
+  ]
+}
