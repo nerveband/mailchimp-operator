@@ -5,7 +5,6 @@ import { pageRuntime } from './page.js';
 import { SANDBOX_PREFIX, writeAllowed } from './plan.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const inPage = ([method, args]) => window.__mcop[method](...args);
 const LIST = '/autolyse/index.php/twirp/mailchimp.campaign.v1.CampaignService/ListCampaign';
 const DELETE = '/autolyse/index.php/twirp/mailchimp.campaign.v1.CampaignService/DeleteCampaign';
 
@@ -14,8 +13,8 @@ export class Uncertain extends Error {}
 
 export function createSession({ transport, baseUrl, approvedDrafts = [], log = () => {} }) {
   async function call(method, ...args) {
-    await transport.evaluate(pageRuntime);
-    return transport.evaluate(inPage, [method, args]);
+    // One browser round trip. Recreate the helpers in the current document after navigation.
+    return transport.evaluate(pageRuntime, [method, args]);
   }
 
   /** Open the campaigns list. The first load sometimes bounces to the login page, so retry. */

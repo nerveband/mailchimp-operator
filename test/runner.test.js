@@ -36,7 +36,7 @@ function fake({ refuse, drift, saveError, lose } = {}) {
     call: async (method, action) => {
       if (method === 'doc') return clone(live);
       if (method === 'status') return { patch, saved: patch };
-      if (method === 'canvasIds') return Object.keys(live).map(Number);
+      if (method === 'reopened') return { doc: clone(live), canvasIds: Object.keys(live).map(Number) };
       if (method === 'dispatch') {
         calls.push(action.type);
         const id = action.payload.id ?? action.payload.sourceId ?? action.payload.block?.id;

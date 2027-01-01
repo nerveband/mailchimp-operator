@@ -7,6 +7,8 @@ description: Edit Mailchimp new-builder email drafts through the mailchimp-op CL
 
 You change Mailchimp emails with `node bin/mailchimp-op.js ...`, run from the repo root. Do not click through the builder one change at a time: write one plan with every change, check it, run it, read one verdict.
 
+Keep related changes in one plan per draft. The session uses one tab and one browser evaluation per helper call. Each edit is still checked separately. Keep the final reopen check enabled.
+
 ## Before you start
 
 - `config/local.json` exists, and the browser is already signed in to Mailchimp. If it is signed out, stop and ask the person to sign in. Never request or type a login.

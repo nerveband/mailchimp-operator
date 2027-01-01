@@ -94,9 +94,9 @@ export async function runPlan(session, plan, { runsDir = 'runs', reopen = true, 
     const present = [...touched].filter((t) => expected[t]);
     if (reopen) {
       await session.openBuilder(id);
-      const reopened = await session.call('doc');
+      const { doc: reopened, canvasIds } = await session.call('reopened');
       const problems = diffDocs(expected, reopened);
-      const canvas = new Set(await session.call('canvasIds'));
+      const canvas = new Set(canvasIds);
       const leaves = new Set(walk(reopened).map((x) => x.block).filter((b) => CONTENT_TYPES.includes(b.type)).map((b) => b.id));
       for (const t of present) if (leaves.has(t) && !canvas.has(t)) problems.push(`block ${t} is not on the canvas after reopening`);
       const html = await session.preview(id);

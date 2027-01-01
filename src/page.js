@@ -2,7 +2,7 @@
 // so it must stay self-contained: no imports and no outer variables.
 // CSRF values are read by the page's own helper and only ever put into request headers.
 
-export function pageRuntime() {
+export function pageRuntime([method, args]) {
   const findStore = () => {
     const el = [...document.querySelectorAll('*')].find((e) => Object.keys(e).some((k) => k.startsWith('__reactContainer')));
     if (!el) return null;
@@ -56,7 +56,7 @@ export function pageRuntime() {
     return { status: res.status, location: res.headers.get('Location'), json: data, text: data ? undefined : text };
   }
 
-  window.__mcop = {
+  const runtime = {
     status() {
       const store = findStore();
       const signedOut = location.hostname.startsWith('login.') || location.pathname.startsWith('/login');
@@ -73,6 +73,9 @@ export function pageRuntime() {
       };
     },
     doc: () => need().state.editor.doc,
+    reopened() {
+      return { doc: this.doc(), canvasIds: this.canvasIds() };
+    },
     /** Dispatch one builder action and report the block ids that appeared. */
     async dispatch(action) {
       const before = new Set(Object.keys(need().state.editor.doc));
@@ -88,5 +91,5 @@ export function pageRuntime() {
     },
     request,
   };
-  return true;
+  return runtime[method](...args);
 }
